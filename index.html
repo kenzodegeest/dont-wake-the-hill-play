@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1233">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Don't Wake">
+  <meta name="robots" content="noindex">
+  <title>Don't Wake the Hill</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    @font-face { font-family:'Fredoka'; src:url('Fredoka.ttf') format('truetype'); font-weight:300 700; font-display:swap; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#0f1233; }
+    body { color:#fff6df; font:16px/1.45 'Fredoka',system-ui,sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+    #frame { position:fixed; inset:0; background:#0f1233;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #canvas { display:block; outline:none; touch-action:none; }
+    #cover { position:fixed; inset:0; display:grid; place-items:center; padding:20px; overflow:auto;
+      background:radial-gradient(circle at 78% 20%,#fff3c4 0 34px,#fff3c422 36px,transparent 150px),
+        radial-gradient(120% 60% at 50% 112%,#2f8f7a 0 58%,transparent 59%),linear-gradient(#171c52,#5a5fa0 75%,#a58fbe); }
+    #cover[hidden] { display:none; }
+    .card { width:min(100%,620px); display:grid; grid-template-columns:auto 1fr; gap:6px 24px; align-items:center; padding:22px 26px; background:#1f2659ee; border-radius:30px; box-shadow:0 20px 60px #0008; }
+    .icon { grid-row:1 / span 4; width:clamp(96px,24vw,168px); aspect-ratio:1; border-radius:24%; }
+    h1 { margin:0; font-size:clamp(26px,5vw,38px); font-weight:700; line-height:1.05; color:#ffcf5a; text-wrap:balance; }
+    #message { margin:0; min-height:46px; }
+    progress { width:100%; height:12px; accent-color:#ffcf5a; }
+    button { width:100%; min-height:56px; border:0; border-radius:18px; background:#f0695a; color:#fff; font:700 24px 'Fredoka',system-ui,sans-serif; cursor:pointer; box-shadow:0 5px 0 #b8443a; }
+    button:active { transform:translateY(3px); box-shadow:0 2px 0 #b8443a; }
+    button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    button:disabled { opacity:.75; cursor:wait; }
+    .quiet { grid-column:1 / -1; margin:10px 0 0; color:#b9c0ee; font-size:13px; text-align:center; }
+    #install { display:none; grid-column:1 / -1; margin:8px 0 0; font-size:14px; color:#ffcf5a; text-align:center; }
+    #rotate { display:none; position:fixed; inset:0; z-index:50; place-items:center; padding:24px; text-align:center; background:#0f1233; font-weight:600; font-size:20px; }
+    #rotate b { display:block; font-size:56px; line-height:1.2; }
+    @media (orientation: portrait) and (pointer: coarse) { #rotate { display:grid; } }
+  </style>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+  <div id="frame"><canvas id="canvas" tabindex="0" aria-label="Don't Wake the Hill game"></canvas></div>
+  <div id="cover"><main class="card">
+    <img class="icon" src="apple-touch-icon.png" alt="">
+    <h1>Don't Wake the Hill</h1>
+    <p id="message" role="status" aria-live="polite">The hill is a sleeping giant. Drive over it. Quietly.</p>
+    <progress id="progress" hidden aria-label="Loading game"></progress>
+    <button id="start" type="button">Play</button>
+    <p class="quiet">Touch: right side gas, left side wind. Keyboard: arrow keys or A and D.<br>Progress saves on this device. Test ads and purchases only, no real charges.</p>
+    <p id="install">Tip: tap Share, then <b>Add to Home Screen</b> to play full screen.</p>
+  </main></div>
+  <div id="rotate"><div><b>&#8635;</b>Turn your phone sideways to play</div></div>
+  <noscript>This game needs JavaScript enabled.</noscript>
+  <script src="web-loader.js?v=b34545df1bb6"></script>
+  <script src="index.js?v=b34545df1bb6"></script>
+  <script>
+    window.hillLauncher.start({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2346440,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, false);
+  </script>
+</body>
+</html>
+
